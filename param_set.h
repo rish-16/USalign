@@ -11,7 +11,7 @@ void parameter_set4search(const int xlen, const int ylen,
     double &score_d8, double &d0, double &d0_search, double &dcu0)
 {
     //parameter initialization for searching: D0_MIN, Lnorm, d0, d0_search, score_d8
-    D0_MIN=0.5; 
+    D0_MIN=1.5;
     dcu0=4.25;                       //update 3.85-->4.25
  
     Lnorm=getmin(xlen, ylen);        //normalize TMscore by this in searching
@@ -19,6 +19,7 @@ void parameter_set4search(const int xlen, const int ylen,
         d0=0.168;                   //update 0.5-->0.168
     else d0=(1.24*pow((Lnorm*1.0-15), 1.0/3)-1.8);
     D0_MIN=d0+0.8;              //this should be moved to above
+    if (D0_MIN<1.5) D0_MIN=1.5;
     d0=D0_MIN;                  //update: best for search    
 
     d0_search=d0;
@@ -31,7 +32,7 @@ void parameter_set4search(const int xlen, const int ylen,
 void parameter_set4final_C3prime(const double len, double &D0_MIN,
     double &Lnorm, double &d0, double &d0_search)
 {
-    D0_MIN=0.3; 
+    D0_MIN=1.5;
  
     Lnorm=len;            //normalize TMscore by this in searching
     if(Lnorm<=11) d0=0.3;
@@ -40,6 +41,7 @@ void parameter_set4final_C3prime(const double len, double &D0_MIN,
     else if(Lnorm>19&&Lnorm<=23) d0=0.6;
     else if(Lnorm>23&&Lnorm<30)  d0=0.7;
     else d0=(0.6*pow((Lnorm*1.0-0.5), 1.0/2)-2.5);
+    if (d0<D0_MIN) d0=D0_MIN;
 
     d0_search=d0;
     if (d0_search>8)   d0_search=8;
@@ -55,10 +57,10 @@ void parameter_set4final(const double len, double &D0_MIN, double &Lnorm,
             d0, d0_search);
         return;
     }
-    D0_MIN=0.5; 
+    D0_MIN=1.5;
  
     Lnorm=len;            //normalize TMscore by this in searching
-    if (Lnorm<=21) d0=0.5;          
+    if (Lnorm<=21) d0=D0_MIN;
     else d0=(1.24*pow((Lnorm*1.0-15), 1.0/3)-1.8);
     if (d0<D0_MIN) d0=D0_MIN;   
     d0_search=d0;

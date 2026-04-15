@@ -2669,7 +2669,7 @@ double standard_TMscore(double **r1, double **r2, double **xtm, double **ytm,
     double d0_search, double score_d8, double t[3], double u[3][3],
     const int mol_type)
 {
-    D0_MIN = 0.5;
+    D0_MIN = 1.5;
     Lnorm = ylen;
     if (mol_type>0) // RNA
     {
@@ -2679,6 +2679,7 @@ double standard_TMscore(double **r1, double **r2, double **xtm, double **ytm,
         else if(Lnorm>19 && Lnorm<=23) d0=0.6;
         else if(Lnorm>23 && Lnorm<30)  d0=0.7;
         else d0=(0.6*pow((Lnorm*1.0-0.5), 1.0/2)-2.5);
+        if (d0 < D0_MIN) d0 = D0_MIN;
     }
     else
     {
